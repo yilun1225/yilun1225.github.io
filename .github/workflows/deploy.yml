@@ -28,7 +28,21 @@ jobs:
           quarto render
           if [ -d preview ]; then
             mkdir -p _site/preview
-            cp -a preview/. _site/preview/; git fetch --depth=1 https://github.com/yilun1225/yilun1225.github.io.git aef8d948948d950870b99ad25649cd74c6baac2d; release_dir=$(mktemp -d); git archive aef8d948948d950870b99ad25649cd74c6baac2d preview | tar -x -C "$release_dir"; cp -a "$release_dir/preview/." _site/; sed -i 's/<meta name="robots" content="noindex,nofollow">//; s# | Preview</title>#</title>#' _site/index.html _site/research.html; cp _site/research.html _site/publication_bydate.html; cp _site/research.html _site/publication.html
+            cp -a preview/. _site/preview/; git fetch --depth=1 https://github.com/yilun1225/yilun1225.github.io.git aef8d948948d950870b99ad25649cd74c6baac2d; release_dir=$(mktemp -d); git archive aef8d948948d950870b99ad25649cd74c6baac2d preview | tar -x -C "$release_dir"; cp -a "$release_dir/preview/." _site/; sed -i 's/<meta name="robots" content="noindex,nofollow">//; s# | Preview</title>#</title>#' _site/index.html _site/research.html
+            # Add the paper without changing the pinned live design.
+            python3 - <<'PY'
+          from pathlib import Path
+          marker = '<section class="publication-section" id="working-papers"><h2>Working papers</h2><ol class="pubs">'
+          paper = '<li class="paper"><div class="paper-body"><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.40540">Greedy Spatial Matching Creates Supply Deserts</a></h3><div class="paper-support"><p class="authors-after">with Pengyu Qian</p><div class="status-line">2026</div><p class="teaser">But nudging just a vanishing fraction of matches clockwise is enough to avoid Greedy’s severe loss.</p></div></div></li>'
+          for name in ('index.html', 'research.html'):
+              path = Path('_site') / name
+              page = path.read_text(encoding='utf-8')
+              if page.count(marker) != 1 or '2611.40540' in page:
+                  raise SystemExit(f'Unexpected working-papers content in {path}')
+              path.write_text(page.replace(marker, marker + '\n' + paper, 1), encoding='utf-8')
+          PY
+            cp _site/research.html _site/publication_bydate.html
+            cp _site/research.html _site/publication.html
           fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
