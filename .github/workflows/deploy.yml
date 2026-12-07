@@ -37,8 +37,8 @@ jobs:
           import re
           merged_link = 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7515319'
           merged_title = 'Online Resource Allocation: Logarithmic Corrections and Constant Optimality Gaps'
-          merger_note = 'This paper merges two independent works: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7516598"><i>Beyond Hindsight</i></a> (Chen and Wang, 2026) and <i>Dynamic Fluid Policy for Online Resource Allocation</i> (Chen and Zhang, 2026).'
-          merged_teaser = 'The dynamic fluid policy and the optimal online policy share the same logarithmic correction to the fluid benchmark, leaving only a constant gap.'
+          merger_note = 'Combines <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7516598"><i>Beyond Hindsight</i></a> and independent work by Chen and Zhang (2026).'
+          merged_teaser = 'CE achieves constant loss against DP under smoothness and non-degeneracy, even with correlation!'
           merged_summary = 'We study online resource allocation with random rewards and bounded multidimensional resource consumption. Under nondegeneracy, the dynamic fluid policy and the optimal online policy have the same logarithmic correction to the fluid benchmark, with bounded remainders. Under additional regularity, a first-order policy achieves the same constant optimality gap without repeatedly solving the fluid problem. The common expansion extends to independent non-identically distributed and Markov-modulated arrivals.'
           old_entry = re.compile(r'(<h3 class="paper-title"><a href=")https://papers[.]ssrn[.]com/sol3/papers[.]cfm[?]abstract_id=7516598("[^>]*>)Beyond Hindsight: A Constant-Loss Framework for Dynamic Resource Allocation(</a></h3><div class="paper-support"><p class="authors-after">)with Wenjia Wang(</p><div class="status-line">2026</div>)<p class="teaser">.*?</p>(<div class="paper-controls"><button[^>]*>Abstract</button></div><section class="paper-panel"[^>]*><div tabindex="-1" class="panel-content">).*?(</div><button type="button" class="panel-less")', re.S)
           def replace_predecessor(match):
